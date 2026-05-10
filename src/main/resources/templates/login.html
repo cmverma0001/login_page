@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+<body>
+
+<h2>Login Form</h2>
+
+<input type="text" id="name" placeholder="Enter username">
+
+<br><br>
+
+<input type="password" id="password" placeholder="Enter password">
+
+<br><br>
+
+<button onclick="loginUser()">Login</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+    async function loginUser() {
+
+        const userData = {
+            id: 1,
+            name: document.getElementById("name").value,
+            password: document.getElementById("password").value
+        };
+
+        const response = await fetch("http://localhost:8081/login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.text();
+
+        document.getElementById("result").innerText = result;
+    }
+
+</script>
+
+</body>
+</html>
